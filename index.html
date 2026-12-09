@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelProbe: Do Generators Think in Pixels?</title>
+<meta name="description" content="PixelProbe: a diagnostic suite that locates reasoning in image and video generators. 1,800 problems, 3,000 images, posed in paired SOLVE, DRAW and THINK views.">
+<meta property="og:title" content="PixelProbe: Do Generators Think in Pixels?">
+<meta property="og:description" content="Locating reasoning in image and video generators. Today's generators reason in words, not pixels.">
+<meta property="og:image" content="assets/fig/teaser.webp">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.rv{opacity:1!important;transform:none!important;filter:none!important}.hero [style*="animation"],.pill,.buttons,.authors,.affils,.tagline,.brand-word,.t2 .w{opacity:1!important;filter:none!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav class="topnav" id="topnav">
+  <a class="brand" href="#top"><span class="logo-dot"></span>PixelProbe</a>
+  <div class="links">
+    <a href="#views">Idea</a>
+    <a href="#bench">Benchmark</a>
+    <a href="#gallery">Examples</a>
+    <a href="#results">Results</a>
+    <a href="#findings">Findings</a>
+    <a href="#bibtex">Cite</a>
+  </div>
+  <a class="nav-gh" href="https://github.com/UCSB-AI/PixelProbe" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    Code
+  </a>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="wall-stage" aria-hidden="true"><div class="wall-plane" id="wallPlane"><div class="wall-track" id="wall"></div></div></div>
+  <div class="hero-shade"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <a class="pill" href="#gallery"><span class="pill-dot"></span><span class="pill-tag">New</span> 1,800 problems · 7 generators · 3 views <span class="pill-arr">→</span></a>
+    <h1 class="title">
+      <span class="brand-word">PixelProbe</span>
+      <span class="t2" id="t2">Do Generators Think in Pixels?</span>
+    </h1>
+    <p class="tagline">Locating reasoning in image and video generators. Only one of seven generators solves text and visual math, and it does so by <b>reasoning in words</b>; the others draw a given answer most of the time but solve almost nothing.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://arxiv.org/pdf/XXXX.XXXXX" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Paper</a>
+      <a class="btn" href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9l4 6 4-6"/></svg>arXiv</a>
+      <a class="btn" href="https://github.com/UCSB-AI/PixelProbe" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>Code</a>
+      <a class="btn" href="https://huggingface.co/datasets/rippleripple/PixelProbe" target="_blank" rel="noopener">
+        <span class="hf">🤗</span>Dataset</a>
+      <a class="btn ghost" href="#bibtex">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h4v4H7zM13 7h4v4h-4zM7 11c0 3-1 5-3 6M13 11c0 3-1 5-3 6"/></svg>BibTeX</a>
+    </div>
+    <p class="authors">
+      Qianqi Yan<sup>1</sup>,&nbsp;
+      Jinru Han<sup>2</sup>,&nbsp; Kaizhi Zheng<sup>3</sup>,&nbsp; Yuhang Gan<sup>3</sup>,&nbsp;
+      Xin Eric Wang<sup>1</sup>
+    </p>
+    <p class="affils">
+      <span><sup>1</sup><img src="assets/logo/ucsb.png" alt="">UC Santa Barbara</span>
+      <span><sup>2</sup><img src="assets/logo/ucla.png" alt="">UC Los Angeles</span>
+      <span><sup>3</sup><img src="assets/logo/ucsc.png" alt="">UC Santa Cruz</span>
+    </p>
+  </div>
+  <a class="scroll-cue" href="#overview" aria-label="Scroll down"><span></span></a>
+</header>
+
+<main>
+<!-- ================= OVERVIEW ================= -->
+<section class="promo-sec" id="overview">
+  <div class="wrap">
+    <figure class="promo-frame rv zoomable" data-full="assets/fig/teaser.webp">
+      <img src="assets/fig/teaser.webp" alt="PixelProbe overview figure" loading="lazy">
+    </figure>
+    <p class="promo-cap rv">Figure 1 · What six generators draw for a MathVista chart question and a 13×13 maze. Only HunyuanImage answers both: it rewrites the task into “write the number ‘12’” and then draws it. BAGEL’s trace computes 3 + 9 = 12, but its box stays empty. <span class="hint">Click to enlarge</span></p>
+
+    <div class="stats rv">
+      <div class="stat"><span class="num" data-count="1800">1,800</span><span class="lbl">problems</span></div>
+      <div class="stat"><span class="num" data-count="3000">3,000</span><span class="lbl">images</span></div>
+      <div class="stat"><span class="num" data-count="10">10</span><span class="lbl">source benchmarks</span></div>
+      <div class="stat"><span class="num" data-count="7">7</span><span class="lbl">generators</span></div>
+      <div class="stat"><span class="num" data-count="3">3</span><span class="lbl">paired views</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 VIEWS ================= -->
+<section class="sec" id="views">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><span>01</span> The idea</div>
+      <h2>One accuracy number hides three stories.</h2>
+      <p class="lead">A correct drawing may come from reasoning in text. A wrong drawing may come from a model that knew the answer but could not draw it, or from one that could draw anything it was told but did not know what to draw. PixelProbe adds controls to existing data and poses every problem in paired views that change one thing at a time.</p>
+    </div>
+    <div class="views">
+      <article class="card view rv" style="--c:#6aa8ff">
+        <div class="view-tag">SOLVE <em>direct</em></div>
+        <h3>Solve it and draw the answer.</h3>
+        <p>The problem arrives as an image with an empty answer box, grid or maze. The model must solve it, draw only the answer, and change nothing else.</p>
+        <div class="view-q">Can the generator solve it?</div>
+      </article>
+      <article class="card view rv" style="--c:#b18cff">
+        <div class="view-tag">DRAW <em>render</em></div>
+        <h3>Draw an answer we give.</h3>
+        <p>The same image, but the prompt states the answer: the value to write, the route through the maze, the ARC grid colour by colour, or the column of each queen.</p>
+        <div class="view-q">If it fails, is drawing the bottleneck?</div>
+      </article>
+      <article class="card view rv" style="--c:#ff9a7a">
+        <div class="view-tag">THINK <em>own words</em></div>
+        <h3>The answer in its own words.</h3>
+        <p>For models that write text before they draw, we read the answer stated in their thinking trace or rewritten instruction, and score it with the same rules.</p>
+        <div class="view-q">Does it know the answer it fails to draw?</div>
+      </article>
+    </div>
+
+    <h3 class="sub rv">Three research questions</h3>
+    <div class="rqs">
+      <div class="rq rv"><span class="rq-n">RQ1</span><p>Can generators solve problems when the answer must be drawn, and does it depend on where they can reason and on how much of the problem is in text?</p></div>
+      <div class="rq rv"><span class="rq-n">RQ2</span><p>When they fail, do they lack the answer, or the ability to draw it?</p></div>
+      <div class="rq rv"><span class="rq-n">RQ3</span><p>When they succeed, where does the reasoning happen: in pixels, or in words?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 BENCHMARK ================= -->
+<section class="sec" id="bench">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><span>02</span> The benchmark</div>
+      <h2>Ten benchmarks, three pools, one canvas.</h2>
+      <p class="lead">From text-only math through visual math to visual puzzles. Every problem is rendered on a 1024×1024 canvas with an empty answer region; Pools A and B are read from the answer box, Pool C straight from pixels with no model in the loop.</p>
+    </div>
+    <div class="pools rv" id="pools">
+      <div class="pool-tabs" role="tablist"></div>
+      <div class="pool-body card"></div>
+    </div>
+
+    <h3 class="sub rv">Generators, grouped by where reasoning can happen</h3>
+    <div class="fams">
+      <article class="card fam rv">
+        <div class="fam-badge f1">F1</div>
+        <h4>Text encoder → diffusion</h4>
+        <p>A frozen text encoder reads the prompt, so any reasoning must happen in the denoiser over visual latents.</p>
+        <ul><li>FLUX.1 Kontext [dev]</li><li>Wan 2.2 I2V-A14B <i>video</i></li><li>VBVR-Wan2.2 <i>video</i></li></ul>
+      </article>
+      <article class="card fam rv">
+        <div class="fam-badge f2">F2</div>
+        <h4>VLM-conditioned diffusion</h4>
+        <p>A vision-language model reads image and instruction in one pass; reasoning can happen in its hidden states but is never written out.</p>
+        <ul><li>Qwen-Image-Edit-2511</li></ul>
+      </article>
+      <article class="card fam rv">
+        <div class="fam-badge f3">F3</div>
+        <h4>Unified, can think in text</h4>
+        <p>One transformer reads and writes text and image tokens, so the model can write a reasoning trace before it draws.</p>
+        <ul><li>BAGEL-7B-MoT, thinking off / on</li><li>HunyuanImage 3.0 Instruct</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 GALLERY ================= -->
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><span>03</span> Examples</div>
+      <h2>See what each generator draws.</h2>
+      <p class="lead">Pick a problem, then switch between solving it and drawing a given answer. These are real outputs (seed 0), scored by our pipeline; for the models that think in text, open “What it wrote” for their verbatim trace.</p>
+    </div>
+    <div class="gal rv" id="gal">
+      <div class="gal-chips" id="galChips"></div>
+      <noscript><p class="empty-state">The example gallery needs JavaScript. The figures above show the same comparisons.</p></noscript>
+      <div class="gal-main">
+        <div class="gal-input card">
+          <div class="gi-head"><span class="gi-label" id="giLabel"></span><span class="gi-pool" id="giPool"></span></div>
+          <div class="gi-img zoomable" id="giImgWrap"><img id="giImg" alt="Input problem"></div>
+          <div class="gi-ans"><span>Reference answer</span><code id="giAns"></code></div>
+          <div class="gi-prompt"><span id="giPromptLbl">Prompt</span><p id="giPrompt"></p></div>
+        </div>
+        <div class="gal-right">
+          <div class="seg" id="galMode" role="tablist">
+            <button data-mode="direct" class="on">SOLVE</button>
+            <button data-mode="render">DRAW <small>answer given</small></button>
+          </div>
+          <div class="gal-grid" id="galGrid"></div>
+          <p class="gal-note" id="galNote"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 RESULTS ================= -->
+<section class="sec" id="results">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><span>04</span> Results</div>
+      <h2>Only the model that reasons in words solves math.</h2>
+      <p class="lead">HunyuanImage 3.0 answers 18.5% of Pool A and 13.1% of Pool B. Every other model answers almost none, including BAGEL with its thinking mode on. Given the answer, the same models write it most of the time.</p>
+    </div>
+    <div class="chart card rv" id="chart">
+      <div class="chart-ctl">
+        <div class="seg" id="chartView">
+          <button data-v="solve" class="on">SOLVE</button>
+          <button data-v="draw">SOLVE vs DRAW</button>
+        </div>
+        <div class="chips" id="chartCols"></div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <p class="chart-foot" id="chartFoot"></p>
+    </div>
+    <details class="full rv">
+      <summary>Full table: SOLVE view, accuracy in %</summary>
+      <div class="tbl-wrap"><table id="fullTable"></table></div>
+      <p class="tbl-note">One seed. Video models on the 300-item subset, read from the last frame. Mazes split by turns in the solution path; 0–1-turn paths run along the outer corridor. Pool averages are over items. * not all items scored yet.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 05 FINDINGS ================= -->
+<section class="sec" id="findings">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><span>05</span> Findings</div>
+      <h2>Generators reason in words, not pixels.</h2>
+      <p class="lead">And they fail most at carrying the answer from words to the image.</p>
+    </div>
+
+    <div class="finding rv">
+      <div class="f-text">
+        <div class="f-n">1</div>
+        <h3>Apparent maze solving is a shortcut.</h3>
+        <p>Mazes are the one task on which models without a written trace seem to succeed. Split by turns in the solution path, most of it disappears: 0–1-turn paths follow the outer corridor and can be drawn without solving. HunyuanImage, which writes the route down first, is the only model that does better on the harder mazes.</p>
+        <div class="seg small" id="turnSeg"><button data-t="easy" class="on">0–1 turns · 87 mazes</button><button data-t="hard">2+ turns · 178 mazes</button></div>
+      </div>
+      <div class="f-viz card" id="turnBars"></div>
+    </div>
+
+    <div class="finding rev rv">
+      <div class="f-text">
+        <div class="f-n">2</div>
+        <h3>For written answers, drawing is not the bottleneck.</h3>
+        <p>Given the answer, Qwen-Image-Edit writes it correctly in <b>89.0%</b> of Pool A and <b>94.0%</b> of Pool B items, yet solves <b>0%</b> and <b>0.3%</b> of the same items. For every model and pool, DRAW beats SOLVE by 32 to 94 points. Drawing fails mainly on long answers, and on grids: given the full ARC output grid, Qwen draws 2.7% correctly, and given the column of each queen, neither Qwen nor FLUX draws a correct Queens board.</p>
+      </div>
+      <figure class="f-fig card zoomable" data-full="assets/fig/knowdraw.webp"><img src="assets/fig/knowdraw.webp" alt="Solving vs drawing a given answer" loading="lazy"></figure>
+    </div>
+
+    <div class="finding rv">
+      <div class="f-text">
+        <div class="f-n">3</div>
+        <h3>BAGEL knows the answer but does not draw it.</h3>
+        <p>Its thinking trace ends in the correct answer for <b>27.5%</b> of 1,731 numeric items, and not one of these answers is drawn: the box is empty for 94.8% of Pool A and B items. The same weights draw a given answer most of the time. The failure is in the bridge from text to pixels.</p>
+        <div class="meter">
+          <div class="m-row"><span>Trace states the correct answer</span><div class="m-bar"><i style="--w:27.5%"></i></div><b>27.5%</b></div>
+          <div class="m-row"><span>Image shows it</span><div class="m-bar"><i style="--w:0%"></i></div><b>0%</b></div>
+        </div>
+      </div>
+      <figure class="f-fig card zoomable" data-full="assets/fig/think.webp"><img src="assets/fig/think.webp" alt="Text vs drawing" loading="lazy"></figure>
+    </div>
+
+    <div class="finding rev rv">
+      <div class="f-text">
+        <div class="f-n">4</div>
+        <h3>The successful model turns solving into drawing.</h3>
+        <p>HunyuanImage rewrites the task into a drawing instruction that states the answer, then draws it. Its rewrite states the correct answer for <b>15.1%</b> of items, and the image shows it for <b>245 of these 261 (94%)</b>; where it fills the box, it draws the value its rewrite states in 98% of cases. Its accuracy falls with difficulty like a text reasoner’s, and does not fall as MathVerse moves the problem into the diagram.</p>
+      </div>
+      <figure class="f-fig card zoomable" data-full="assets/fig/rq1.webp"><img src="assets/fig/rq1.webp" alt="Solving by drawing, by difficulty, maze size, turns and MathVerse version" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 RUN ================= -->
+<section class="sec" id="run">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><span>06</span> Run it</div>
+      <h2>Probe your own generator.</h2>
+      <p class="lead">Download the benchmark from Hugging Face, run a model over it, and score the outputs: a reader transcribes the answer box for Pools A and B, pixel verifiers score Pool C.</p>
+    </div>
+    <div class="code-row">
+      <div class="code rv"><div class="code-h"><span></span><span></span><span></span><em>setup</em></div><pre><code>git clone https://github.com/UCSB-AI/PixelProbe.git
+cd PixelProbe
+pip install -r requirements.txt
+bash scripts/setup_data.sh        # from Hugging Face, checksummed
+bash scripts/setup_env.sh all     # one conda env per model family</code></pre></div>
+      <div class="code rv"><div class="code-h"><span></span><span></span><span></span><em>run + score</em></div><pre><code>bash scripts/launch.sh qwen_edit_2511 direct   # SOLVE
+bash scripts/launch.sh qwen_edit_2511 render   # DRAW
+bash scripts/transcribe.sh                     # read answer boxes
+python -m pixelprobe.verify.score              # results/summary.md
+python -m pixelprobe.verify.think              # THINK view</code></pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 CITE ================= -->
+<section class="sec" id="bibtex">
+  <div class="wrap narrow">
+    <div class="sec-head rv">
+      <div class="eyebrow"><span>07</span> Citation</div>
+      <h2>Cite PixelProbe.</h2>
+    </div>
+    <div class="bib rv">
+      <button class="copy" id="copyBib">Copy</button>
+<pre id="bibText">@article{yan2026pixelprobe,
+  title   = {Do Generators Think in Pixels? Locating Reasoning in Image and Video Generators},
+  author  = {Yan, Qianqi and Han, Jinru and Zheng, Kaizhi and Gan, Yuhang and Wang, Xin Eric},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-q">“Today’s generators reason in words, not pixels.”</p>
+    <p class="foot-links">
+      <a href="https://arxiv.org/abs/XXXX.XXXXX">arXiv</a> ·
+      <a href="https://github.com/UCSB-AI/PixelProbe">GitHub</a> ·
+      <a href="https://huggingface.co/datasets/rippleripple/PixelProbe">Hugging Face</a>
+    </p>
+    <p class="foot-small">Example outputs are real model generations from the PixelProbe runs (seed 0).</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""><button aria-label="Close">×</button></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
